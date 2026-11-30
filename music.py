@@ -1,4 +1,5 @@
 import pygame
+from PIL import Image, ImageTk
 import tkinter as tk
 
 window = tk.Tk()
@@ -12,30 +13,30 @@ def songclick():
     pygame.mixer.music.play(loops=0, start=0.0, fade_ms=0)
     pygame.mixer.music.set_volume(10)
 
-    list = tk.Frame(window)
-    list.pack(pady=10)
-    tk.Label(window, bg="white").pack(fill="x")
-    tk.Label(window, bg="white").pack(fill="both", expand=True)
-    tk.Label(window, bg="white").pack(fill="x")
+    pic = Image.open("WeekndAlbum.jpg")
+    pic = pic.resize((100, 100))
+    img = ImageTk.PhotoImage(pic)
+
+    img_store = tk.Label(window, image=img, bg = "white")
+    img_store.pack(fill = "both", expand = "True")
+    img_store.image = img
 
     button_row = tk.Frame(window)
     button_row.pack(pady=10)
 
-    tk.Button(button_row, text="Continue").pack(side="left", padx=5)
-    tk.Button(button_row, text="Pause").pack(side="left", padx=5)
-    window.mainloop()
-    pygame.mixer.init()
-    pygame.mixer.music.load()
-    pygame.mixer.music.play()
-    pygame.mixer.music.set_volume(10)
+    tk.Button(button_row, text="Continue", command = play_song).pack(side="bottom", padx=5)
+    tk.Button(button_row, text="Pause", command = pause_song).pack(side= "bottom", padx=5)
 
-button_row = tk.Frame(window)
-button_row.pack(pady=10)
 
-tk.Button(button_row, text="Die For You - The Weeknd", command = songclick).pack(side="top", padx=5)
-tk.Button(button_row, text="Continue").pack(side="bottom", padx=5)
-tk.Button(button_row, text="Pause").pack(side= "bottom", padx=5)
+def pause_song():
+    pygame.mixer.music.pause()
+def play_song():
+    pygame.mixer.music.unpause()
 
+bu_row = tk.Frame(window)
+bu_row.pack(pady=10)
+
+tk.Button(bu_row, text="Die For You - The Weeknd", command = songclick).pack(side="top", padx=5)
 tk.Label(window, bg = "white").pack(fill = "both")
 
 window.mainloop()
